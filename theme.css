@@ -515,6 +515,30 @@ body.cn {
  */
 .cn-poster img,
 .cn-poster::before,
-.cn-poster::after {
+.cn-poster::after,
+.cn-poster .cn-pick {
 	border-radius: inherit;
+}
+
+
+/* Belt and braces for the download reels: clip-path is applied to the element
+ * itself and is honoured even when a transform makes the engine skip the
+ * border-radius clip on children. Reel posters carry no outer shadow, so
+ * nothing is lost by clipping here.
+ */
+.cn-reel .cn-poster {
+	clip-path: inset(0 round var(--cn-radius));
+}
+
+/* Native <select> popups are drawn by the browser, not by the page: on Windows
+ * they default to a white list and inherit the element's colour, so white text
+ * became invisible. Setting color-scheme on the control and colouring the
+ * options makes the popup follow the theme.
+ */
+.cn select {
+	color-scheme: dark;
+}
+.cn select option {
+	background-color: #14122f;
+	color: #f4f6fb;
 }
