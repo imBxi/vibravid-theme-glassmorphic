@@ -490,3 +490,31 @@ body.cn {
 .cn ::-webkit-scrollbar-thumb:hover {
 	background: rgba(8, 145, 178, 0.65);
 }
+
+/* Hover: scale the poster, not the tile. A transformed ancestor loses the
+ * rounded clip of its descendants in Chromium, so the card corners snap to 90
+ * degrees and the shadow becomes a square halo. */
+.cn-grid .cn-tile:hover,
+.cn-grid .cn-tile:focus-within {
+	transform: none;
+	box-shadow: none;
+	z-index: 5;
+}
+.cn-grid .cn-tile:hover .cn-poster,
+.cn-grid .cn-tile:focus-within .cn-poster {
+	transform: scale(1.03);
+	box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.85);
+}
+
+/* ── Rounded corners under transform ──────────────────────────────────────
+ * Both hover zooms end up transforming an element that has rounded corners:
+ * the poster on the grid, and the poster itself on the download reels. A
+ * transformed element does not clip its own children to its radius in
+ * Chromium, so the image and the two overlay layers (scanlines, vignette)
+ * paint square corners over it. Rounding them individually fixes it.
+ */
+.cn-poster img,
+.cn-poster::before,
+.cn-poster::after {
+	border-radius: inherit;
+}
